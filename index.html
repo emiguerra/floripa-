@@ -191,13 +191,29 @@ const P=[
   {id:17,name:"Lagoa da Conceição (noche)",zone:"Centro-Leste",dist:40,types:["fiesta","beber"],wx:["sol","nublado","lluvia","tormenta"],cost:1,
    blurb:"El corazón de la noche joven: John Bull (reggae/rock), Santa Club (bailar) y Blues Velvet (entrada gratis).",note:{t:"La vuelta en Uber de noche sale cara: cotiza antes.",w:true}},
   {id:18,name:"Praia da Joaquina",zone:"Centro-Leste",dist:45,types:["playa","naturaleza"],wx:["sol","nublado"],cost:0,
-   blurb:"Dunas enormes para sandboard y olas de surf. Energía joven y paisaje distinto al resto.",note:null}
+   blurb:"Dunas enormes para sandboard y olas de surf. Energía joven y paisaje distinto al resto.",note:null},
+  {id:19,name:"Restaurante Trilegal",zone:"Norte",dist:8,types:["comer"],wx:["sol","nublado"],cost:2,
+   blurb:"En la entrada de la playa de Canasvieiras, con mesas en la arena y vista al mar. Frutos del mar y pescados, a pasos de tu base.",note:null},
+  {id:20,name:"Cantina Santa Maria",zone:"Norte",dist:8,types:["comer"],wx:["sol","nublado","lluvia","tormenta"],cost:2,
+   blurb:"Clásico de Canasvieiras, italiano-brasileño, premiado por la guía local. Carta amplia para día a día, cerca del alojamiento.",note:null},
+  {id:21,name:"Freguesia Oyster Bar",zone:"Norte",dist:20,types:["comer","descansar"],wx:["sol","nublado","lluvia","tormenta"],cost:2,
+   blurb:"Ostras de cultivo propio frente al mar en Santo Antônio de Lisboa. La experiencia manezinha por excelencia, con vista a la bahía.",note:{t:"Combínalo con el atardecer de Santo Antônio.",w:false}},
+  {id:22,name:"Café Cultura Lagoa",zone:"Centro-Leste",dist:40,types:["comer","beber"],wx:["sol","nublado","lluvia","tormenta"],cost:1,
+   blurb:"Café de especialidad con torra propia y brunch, en la Lagoa. Ambiente relajado, ideal para trabajar o pasar la mañana.",note:null},
+  {id:23,name:"Café Decor",zone:"Centro-Leste",dist:40,types:["comer","descansar"],wx:["sol","nublado","lluvia","tormenta"],cost:1,
+   blurb:"Frente a la Lagoa, mezcla cafetería, decoración y brunch como experiencia sensorial. Muy fotogénico: tu tipo de lugar.",note:null},
+  {id:24,name:"Books & Beers",zone:"Centro-Leste",dist:40,types:["comer","beber"],wx:["sol","nublado","lluvia","tormenta"],cost:1,
+   blurb:"Junto a la iglesita de la Lagoa, mezcla libros, cultura y una carta de petiscos. Lindo para una tarde con vista a la laguna.",note:null},
+  {id:25,name:"Box 32 (Mercado Público)",zone:"Centro",dist:30,types:["comer"],wx:["lluvia","tormenta","sol","nublado"],cost:2,
+   blurb:"La secuencia de camarón del Mercado Público, en un ambiente bohemio. El plan de comida perfecto para un día de lluvia en el centro.",note:null},
+  {id:26,name:"Ostradamus",zone:"Sul",dist:55,types:["comer"],wx:["sol","nublado","lluvia","tormenta"],cost:3,
+   blurb:"Las mejores ostras de la isla en Ribeirão da Ilha, premiado a nivel nacional. Vale el viaje si quieres la experiencia gastronómica top.",note:{t:"Lejos, al sur. Conviene reservar.",w:true}}
 ];
 
-const TYPES=[["todo","Todo"],["playa","Playa"],["beber","Beber"],["descansar","Descansar"],["naturaleza","Naturaleza"],["cultura","Cultura"],["fiesta","Fiesta"]];
+const TYPES=[["todo","Todo"],["playa","Playa"],["comer","Comer"],["beber","Beber"],["descansar","Descansar"],["naturaleza","Naturaleza"],["cultura","Cultura"],["fiesta","Fiesta"]];
 const ZONES=[["todas","Todas"],["Norte","Norte"],["Centro","Centro"],["Centro-Leste","Centro-Leste"],["Sul","Sur"]];
 const COST=["Gratis","$","$$","$$$"];
-const QMAP={1:"Praia da Galheta Florianópolis",2:"Praia Mole Florianópolis",3:"Praia de Ponta das Canas Florianópolis",4:"Praia Brava Florianópolis",5:"Jurerê Internacional Florianópolis",6:"Praia do Santinho Florianópolis",7:"Café de la Musique Floripa Jurerê",8:"P12 Parador Jurerê Florianópolis",9:"Café do Mirante Praia Mole Florianópolis",10:"Costa da Lagoa Florianópolis",11:"Ilha do Campeche Florianópolis",12:"Parque da Lagoa do Peri Florianópolis",13:"Parque Estadual do Rio Vermelho Florianópolis",14:"Santo Antônio de Lisboa Florianópolis",15:"Mercado Público de Florianópolis",16:"Fortaleza São José da Ponta Grossa Florianópolis",17:"Centrinho da Lagoa da Conceição Florianópolis",18:"Praia da Joaquina Florianópolis"};
+const QMAP={1:"Praia da Galheta Florianópolis",2:"Praia Mole Florianópolis",3:"Praia de Ponta das Canas Florianópolis",4:"Praia Brava Florianópolis",5:"Jurerê Internacional Florianópolis",6:"Praia do Santinho Florianópolis",7:"Café de la Musique Floripa Jurerê",8:"P12 Parador Jurerê Florianópolis",9:"Café do Mirante Praia Mole Florianópolis",10:"Costa da Lagoa Florianópolis",11:"Ilha do Campeche Florianópolis",12:"Parque da Lagoa do Peri Florianópolis",13:"Parque Estadual do Rio Vermelho Florianópolis",14:"Santo Antônio de Lisboa Florianópolis",15:"Mercado Público de Florianópolis",16:"Fortaleza São José da Ponta Grossa Florianópolis",17:"Centrinho da Lagoa da Conceição Florianópolis",18:"Praia da Joaquina Florianópolis",19:"Restaurante Trilegal Canasvieiras Florianópolis",20:"Cantina Santa Maria Canasvieiras Florianópolis",21:"Freguesia Oyster Bar Santo Antônio de Lisboa Florianópolis",22:"Café Cultura Lagoa da Conceição Florianópolis",23:"Café Decor Lagoa da Conceição Florianópolis",24:"Books & Beers Lagoa da Conceição Florianópolis",25:"Box 32 Mercado Público Florianópolis",26:"Ostradamus Ribeirão da Ilha Florianópolis"};
 const mapURL=id=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(QMAP[id]||"");
 
 let state={day:0,type:"todo",zone:"todas",favOnly:false};
@@ -208,7 +224,7 @@ function el(h){const t=document.createElement("template");t.innerHTML=h.trim();r
 
 function renderStats(){
   document.getElementById("stats").innerHTML=`
-    <div class="stat"><b>18</b><span>panoramas</span></div>
+    <div class="stat"><b>${P.length}</b><span>panoramas</span></div>
     <div class="stat"><b>7</b><span>días</span></div>
     <div class="stat lime"><b>${favs.size}</b><span>favoritos</span></div>`;
 }
