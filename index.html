@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Floripa · 18–24 Dic</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/poppins@5.1.1/300.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/poppins@5.1.1/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/poppins@5.1.1/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/poppins@5.1.1/600.css">
+<style>
+  :root{
+    --bg:#EBEEE4;--card:#FFFFFF;--soft:#F3F5EE;--sage:#CBD4C0;--lime:#D4F84B;
+    --ink:#1B241E;--muted:#8A9387;--line:#E3E6DC;
+    --radius:26px;--shadow:0 8px 28px rgba(40,55,40,.07);
+    --font:'Poppins','Product Sans',-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:440px;margin:0 auto;min-height:100vh;}
+  .pad{padding:24px 20px 46px;}
+  a{color:inherit;}
+
+  /* header */
+  .hello{font-size:13px;color:var(--muted);font-weight:400;}
+  .title{font-size:40px;font-weight:600;letter-spacing:-1px;margin:2px 0 0;line-height:1;}
+  .title .d{font-weight:300;color:var(--muted);font-size:17px;margin-left:8px;letter-spacing:0;}
+  #live{font-size:11px;color:var(--muted);margin-top:6px;}
+  .stats{display:flex;gap:9px;margin-top:18px;}
+  .stat{flex:1;background:var(--card);border-radius:18px;padding:12px 10px;text-align:center;box-shadow:var(--shadow);}
+  .stat b{font-size:20px;font-weight:600;display:block;line-height:1;}
+  .stat span{font-size:11px;color:var(--muted);}
+  .stat.lime{background:var(--lime);}
+
+  .label{font-size:12px;color:var(--muted);font-weight:500;margin:26px 2px 12px;}
+
+  /* days */
+  .days{display:flex;gap:8px;overflow-x:auto;margin:0 -20px;padding:2px 20px;scrollbar-width:none;}
+  .days::-webkit-scrollbar{display:none;}
+  .day{flex:none;width:56px;background:var(--card);border-radius:20px;padding:11px 0;text-align:center;cursor:pointer;transition:.18s;box-shadow:var(--shadow);}
+  .day .dow{font-size:11px;color:var(--muted);font-weight:500;}
+  .day .num{font-size:20px;font-weight:500;margin-top:2px;}
+  .day.active{background:var(--lime);transform:translateY(-2px);}
+  .day.active .dow{color:#4a5a1e;}
+
+  /* weather */
+  .wxcard{background:var(--card);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);margin-top:6px;}
+  .wxcard .hd{display:flex;justify-content:space-between;align-items:center;}
+  .wxcard .hd .tag{background:var(--lime);font-size:11px;font-weight:600;padding:4px 11px;border-radius:14px;}
+  .tiles{display:flex;gap:9px;margin-top:14px;}
+  .tile{flex:1;border-radius:18px;padding:14px 12px;text-align:center;}
+  .tile.a{background:var(--sage);}
+  .tile.b{background:var(--soft);}
+  .tile.c{background:var(--lime);}
+  .tile .v{font-size:26px;font-weight:300;line-height:1;letter-spacing:-1px;}
+  .tile .k{font-size:10.5px;color:#5c6657;margin-top:5px;font-weight:500;}
+  .state{font-size:13.5px;margin:15px 2px 0;color:#38423a;}
+  .state b{font-weight:600;}
+
+  /* plan — bloques grandes tipo mockup */
+  .task{border-radius:22px;padding:17px 18px;margin-bottom:9px;display:flex;justify-content:space-between;align-items:center;}
+  .task.w{background:var(--card);box-shadow:var(--shadow);}
+  .task.l{background:var(--lime);}
+  .task.s{background:var(--sage);}
+  .task .tn{font-size:23px;font-weight:300;letter-spacing:-.4px;}
+  .task .tn b{font-weight:500;}
+  .task .tr{text-align:right;flex:none;margin-left:12px;}
+  .task .tr .tt{font-size:14px;font-weight:600;}
+  .task .tr .ts{font-size:11px;color:#5c6657;display:block;max-width:120px;}
+
+  /* filters */
+  .chips{display:flex;gap:8px;overflow-x:auto;margin:0 -20px;padding:2px 20px;scrollbar-width:none;}
+  .chips::-webkit-scrollbar{display:none;}
+  .chip{flex:none;background:var(--card);border-radius:16px;padding:8px 15px;font-size:13.5px;font-weight:500;color:var(--muted);cursor:pointer;transition:.15s;white-space:nowrap;box-shadow:var(--shadow);}
+  .chip.on{background:var(--ink);color:#fff;}
+  .chip.zone.on{background:var(--lime);color:var(--ink);}
+  .chip.fav.on{background:var(--lime);color:var(--ink);}
+
+  .count{font-size:12px;color:var(--muted);margin:24px 2px 12px;font-weight:500;}
+
+  /* panorama cards */
+  .item{background:var(--card);border-radius:var(--radius);padding:18px;margin-bottom:12px;box-shadow:var(--shadow);position:relative;}
+  .item.fit{background:linear-gradient(180deg,#F7FDE4,#FFFFFF);}
+  .heart{position:absolute;top:16px;right:16px;width:36px;height:36px;border:none;border-radius:50%;background:var(--soft);font-size:17px;cursor:pointer;line-height:1;display:flex;align-items:center;justify-content:center;}
+  .item.fit .heart{background:var(--lime);}
+  .hoy{display:inline-block;background:var(--lime);font-size:10.5px;font-weight:600;padding:3px 10px;border-radius:12px;margin-bottom:9px;}
+  .item h4{font-size:21px;font-weight:400;margin:0;letter-spacing:-.4px;padding-right:38px;}
+  .meta{font-size:11.5px;color:var(--muted);margin-top:4px;font-weight:500;}
+  .blurb{font-size:13.5px;margin:11px 0 0;color:#38423a;}
+  .note{font-size:12px;margin-top:11px;background:var(--soft);border-radius:13px;padding:9px 12px;color:#4a5248;}
+  .note.warn{background:#FBF3DE;color:#86662a;}
+  .gal{display:inline-block;margin-top:13px;background:var(--ink);color:#fff;font-size:13px;font-weight:500;text-decoration:none;padding:9px 15px;border-radius:15px;}
+
+  .empty{text-align:center;color:var(--muted);font-size:13px;padding:34px 10px;}
+  footer{margin-top:32px;padding-top:18px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted);line-height:1.8;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="pad">
+    <div class="hello">Tu viaje</div>
+    <h1 class="title">Floripa<span class="d">18–24 Dic</span></h1>
+    <div id="live">clima referencial</div>
+    <div class="stats" id="stats"></div>
+
+    <div class="label">Día</div>
+    <div class="days" id="days"></div>
+
+    <div id="wxcard"></div>
+    <div id="plan"></div>
+
+    <div class="label">Qué hacer</div>
+    <div class="chips" id="typechips"></div>
+    <div class="label">Zona</div>
+    <div class="chips" id="zonechips"></div>
+    <div class="label">Guardados</div>
+    <div class="chips"><div class="chip fav" id="favchip">Mis favoritos</div></div>
+
+    <div class="count" id="count"></div>
+    <div id="list"></div>
+
+    <footer>
+      Base · Canasvieiras, norte de la isla<br>
+      Precios · R$1 ≈ $167 CLP · El clima intenta actualizarse solo al abrir
+    </footer>
+  </div>
+</div>
+
+<script>
+const BRL_CLP=167;
+const clp=r=>"$"+Math.round(r*BRL_CLP/100)*100;
+
+const DAYS=[
+  {d:18,dow:"Vie",wx:"sol",temp:28,cond:"Sol, despejado",rain:0,tag:"Día de mar",
+   state:"Llegada. Tarde de playa. <b>Tormenta prevista en la noche</b>, deja la salida nocturna para otro día.",
+   plan:[["14:00","<b>Check-in</b>","Canasvieiras"],["16:00","<b>Playa</b>","Ponta das Canas"],["20:00","<b>Cena</b>","tormenta en la noche"]]},
+  {d:19,dow:"Sáb",wx:"lluvia",temp:25,cond:"Lluvia (75%)",rain:75,tag:"Día de ciudad",
+   state:"Día pasado por agua. <b>Plan de ciudad, techo y cultura.</b> No fuerces playa.",
+   plan:[["11:00","<b>Mercado</b>","Centro, ~30 min"],["14:00","<b>Almuerzo</b>","Santo Antônio"],["17:00","<b>Café</b>","si escampa"]]},
+  {d:20,dow:"Dom",wx:"nublado",temp:26,cond:"Nublado, seco",rain:15,tag:"Naturaleza",
+   state:"Nublado pero sin lluvia: <b>perfecto para trilha y naturaleza</b> sin sol quemante.",
+   plan:[["09:00","<b>Trilha</b>","monos, Rio Vermelho"],["13:00","<b>Playa</b>","Santinho o Ingleses"],["18:00","<b>Atardecer</b>","Santo Antônio"]]},
+  {d:21,dow:"Lun",wx:"nublado",temp:27,cond:"Nublado suave",rain:10,tag:"Isla",
+   state:"<b>Día reservado: Ilha do Campeche.</b> Check-in 9:00 en Barra da Lagoa — sal 8:00.",
+   plan:[["08:00","<b>Salir</b>","45 min a Barra"],["10:00","<b>Barco</b>","Ilha do Campeche"],["17:00","<b>Vuelta</b>","regreso 16–17 h"]]},
+  {d:22,dow:"Mar",wx:"tormenta",temp:28,cond:"Tormenta (75%)",rain:75,tag:"Flexible",
+   state:"Riesgo de tormenta. <b>Deja lo de techo y lo cercano.</b> Jurerê te queda a 10–15 min.",
+   plan:[["12:00","<b>Jurerê</b>","+ Fuerte São José"],["16:00","<b>Beach club</b>","techado o café"],["21:00","<b>Noche</b>","Jurerê si aclara"]]},
+  {d:23,dow:"Mié",wx:"lluvia",temp:29,cond:"Lluvia a ratos (70%)",rain:70,tag:"Día Lagoa",
+   state:"Chubascos intermitentes. <b>Lagoa da Conceição</b>: barco, bares y techo a mano.",
+   plan:[["12:00","<b>Costa da Lagoa</b>","almuerzo sobre el agua"],["17:00","<b>Centrinho</b>","Lagoa da Conceição"],["22:00","<b>Fiesta</b>","John Bull / Santa Club"]]},
+  {d:24,dow:"Jue",wx:"lluvia",temp:30,cond:"Lluvia (70%)",rain:70,tag:"Cierre",
+   state:"Último día + Nochebuena. <b>Compra comida temprano</b>, muchos locales cierran.",
+   plan:[["10:00","<b>Mañana</b>","Canasvieiras"],["14:00","<b>Compras</b>","cierran temprano"],["—","<b>Vuelo</b>","Nochebuena"]]}
+];
+
+const P=[
+  {id:1,name:"Praia da Galheta",zone:"Centro-Leste",dist:45,types:["playa","descansar"],wx:["sol"],cost:0,
+   blurb:"La joya escondida: agua cristalina, casi sin olas y poca gente. Se llega por trilha corta desde Praia Mole.",note:{t:"Nudismo opcional (no todos lo practican).",w:false}},
+  {id:2,name:"Praia Mole",zone:"Centro-Leste",dist:40,types:["playa","beber"],wx:["sol","nublado"],cost:0,
+   blurb:"La favorita de los jóvenes: bares en la arena, buenas olas y los beach clubs al lado.",note:null},
+  {id:3,name:"Ponta das Canas",zone:"Norte",dist:12,types:["playa","descansar"],wx:["sol","nublado"],cost:0,
+   blurb:"Cerquísima de tu base. Marea calma, agua baja y atardecer lindo. Chill total.",note:null},
+  {id:4,name:"Praia Brava",zone:"Norte",dist:20,types:["playa","fiesta"],wx:["sol"],cost:0,
+   blurb:"Agua cristalina, olas para surf y mucha gente joven. En temporada montan DJs y bandas en la arena.",note:null},
+  {id:5,name:"Jurerê Internacional",zone:"Norte",dist:15,types:["playa","beber"],wx:["sol","nublado"],cost:1,
+   blurb:"Mar verde y calmo, arena fina y los beach clubs cuicos. Playa de día, fiesta de tarde.",note:null},
+  {id:6,name:"Santinho / Ingleses",zone:"Norte",dist:25,types:["playa","descansar"],wx:["sol","nublado"],cost:0,
+   blurb:"Playas amplias del norte-este, buenas para pasar el día sin alejarte de Canasvieiras.",note:null},
+  {id:7,name:"Café de la Musique",zone:"Norte",dist:15,types:["beber","fiesta"],wx:["sol","nublado","tormenta"],cost:3,
+   blurb:"El beach club más fotogénico de Jurerê. Day-club con DJs; el domingo hay sunset especial.",note:{t:"Entrada R$ 80–200 ("+clp(80)+"–"+clp(200)+") según el evento.",w:true}},
+  {id:8,name:"P12 Parador",zone:"Norte",dist:18,types:["beber","fiesta"],wx:["sol","nublado"],cost:3,
+   blurb:"El beach club más famoso de Brasil. Fiesta desde la tarde, piscina y mucha gente. Caro y pretencioso.",note:{t:"Precio alto y código de vestimenta.",w:true}},
+  {id:9,name:"Café do Mirante",zone:"Centro-Leste",dist:40,types:["beber","descansar"],wx:["sol","nublado","lluvia"],cost:1,
+   blurb:"Cafetería sencilla en lo alto sobre la Lagoa, perfecta para el atardecer. No sale en las guías típicas: tu estilo.",note:null},
+  {id:10,name:"Costa da Lagoa",zone:"Centro-Leste",dist:40,types:["descansar","beber"],wx:["sol","nublado","lluvia"],cost:1,
+   blurb:"Pueblo sin autos: se llega en barco. Hamacas, cascadas y restaurantes sobre el agua. Puro descanso con estilo.",note:{t:"Barco R$ 15–20 por tramo ("+clp(15)+"–"+clp(20)+").",w:false}},
+  {id:11,name:"Ilha do Campeche",zone:"Centro-Leste",dist:45,types:["playa","descansar"],wx:["sol","nublado"],cost:3,
+   blurb:"El 'Caribe de Santa Catarina': arena blanca y agua turquesa. Ya la tienes reservada para el lunes 21.",note:{t:"R$ 300/persona ("+clp(300)+"). Reservado.",w:false}},
+  {id:12,name:"Lagoa do Peri",zone:"Sul",dist:70,types:["descansar","naturaleza"],wx:["nublado","sol"],cost:0,
+   blurb:"Laguna de agua dulce y bosque con monos y cascada. Alternativa si no ves monos en el norte.",note:{t:"Lejísimo del norte: día completo.",w:true}},
+  {id:13,name:"Trilha monos (Rio Vermelho)",zone:"Norte",dist:25,types:["naturaleza","descansar"],wx:["nublado","sol"],cost:0,
+   blurb:"Sendero cerca del norte con buenas chances de ver bugios. Ve temprano y con repelente.",note:{t:"Los monos no están garantizados.",w:true}},
+  {id:14,name:"Santo Antônio de Lisboa",zone:"Norte",dist:20,types:["cultura","descansar"],wx:["lluvia","nublado","sol"],cost:1,
+   blurb:"Pueblito colonial con iglesia, barcos y vila gastronômica. Uno de los atardeceres más virales de Floripa.",note:null},
+  {id:15,name:"Mercado Público + Centro",zone:"Centro",dist:30,types:["cultura"],wx:["lluvia","tormenta"],cost:1,
+   blurb:"Plan perfecto de día lluvioso: comer, pasear bajo techo y conocer el casco histórico.",note:null},
+  {id:16,name:"Jurerê + Fuerte São José",zone:"Norte",dist:15,types:["cultura","playa"],wx:["nublado","sol"],cost:1,
+   blurb:"Fortaleza colonial con vista al mar, a 10–15 min de tu base. Buen comodín si el clima está dudoso.",note:null},
+  {id:17,name:"Lagoa da Conceição (noche)",zone:"Centro-Leste",dist:40,types:["fiesta","beber"],wx:["sol","nublado","lluvia","tormenta"],cost:1,
+   blurb:"El corazón de la noche joven: John Bull (reggae/rock), Santa Club (bailar) y Blues Velvet (entrada gratis).",note:{t:"La vuelta en Uber de noche sale cara: cotiza antes.",w:true}},
+  {id:18,name:"Praia da Joaquina",zone:"Centro-Leste",dist:45,types:["playa","naturaleza"],wx:["sol","nublado"],cost:0,
+   blurb:"Dunas enormes para sandboard y olas de surf. Energía joven y paisaje distinto al resto.",note:null}
+];
+
+const TYPES=[["todo","Todo"],["playa","Playa"],["beber","Beber"],["descansar","Descansar"],["naturaleza","Naturaleza"],["cultura","Cultura"],["fiesta","Fiesta"]];
+const ZONES=[["todas","Todas"],["Norte","Norte"],["Centro","Centro"],["Centro-Leste","Centro-Leste"],["Sul","Sur"]];
+const COST=["Gratis","$","$$","$$$"];
+const QMAP={1:"Praia da Galheta Florianópolis",2:"Praia Mole Florianópolis",3:"Praia de Ponta das Canas Florianópolis",4:"Praia Brava Florianópolis",5:"Jurerê Internacional Florianópolis",6:"Praia do Santinho Florianópolis",7:"Café de la Musique Floripa Jurerê",8:"P12 Parador Jurerê Florianópolis",9:"Café do Mirante Praia Mole Florianópolis",10:"Costa da Lagoa Florianópolis",11:"Ilha do Campeche Florianópolis",12:"Parque da Lagoa do Peri Florianópolis",13:"Parque Estadual do Rio Vermelho Florianópolis",14:"Santo Antônio de Lisboa Florianópolis",15:"Mercado Público de Florianópolis",16:"Fortaleza São José da Ponta Grossa Florianópolis",17:"Centrinho da Lagoa da Conceição Florianópolis",18:"Praia da Joaquina Florianópolis"};
+const mapURL=id=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(QMAP[id]||"");
+
+let state={day:0,type:"todo",zone:"todas",favOnly:false};
+let favs=new Set();
+try{favs=new Set(JSON.parse(localStorage.getItem("floripa_favs")||"[]"));}catch(e){}
+function saveFavs(){try{localStorage.setItem("floripa_favs",JSON.stringify([...favs]));}catch(e){}}
+function el(h){const t=document.createElement("template");t.innerHTML=h.trim();return t.content.firstChild;}
+
+function renderStats(){
+  document.getElementById("stats").innerHTML=`
+    <div class="stat"><b>18</b><span>panoramas</span></div>
+    <div class="stat"><b>7</b><span>días</span></div>
+    <div class="stat lime"><b>${favs.size}</b><span>favoritos</span></div>`;
+}
+function renderDays(){
+  const c=document.getElementById("days");c.innerHTML="";
+  DAYS.forEach((d,i)=>{const n=el(`<div class="day ${i===state.day?'active':''}"><div class="dow">${d.dow}</div><div class="num">${d.d}</div></div>`);n.onclick=()=>{state.day=i;renderAll();};c.appendChild(n);});
+}
+function renderWx(){
+  const d=DAYS[state.day];
+  document.getElementById("wxcard").innerHTML=`
+    <div class="wxcard">
+      <div class="hd"><div class="label" style="margin:0">Clima · ${d.dow} ${d.d}</div><div class="tag">${d.tag}</div></div>
+      <div class="tiles">
+        <div class="tile a"><div class="v">${d.temp}°</div><div class="k">temperatura</div></div>
+        <div class="tile b"><div class="v">${d.rain}%</div><div class="k">lluvia</div></div>
+        <div class="tile c"><div class="v" style="font-size:19px;padding-top:4px">${d.cond.split(/[,(]/)[0]}</div><div class="k">estado</div></div>
+      </div>
+      <p class="state">${d.state}</p>
+    </div>`;
+}
+function renderPlan(){
+  const d=DAYS[state.day],fills=["w","l","s"];
+  const steps=d.plan.map((s,i)=>`<div class="task ${fills[i%3]}"><div class="tn">${s[1]}</div><div class="tr"><div class="tt">${s[0]}</div><span class="ts">${s[2]||""}</span></div></div>`).join("");
+  document.getElementById("plan").innerHTML=`<div class="label">Plan sugerido</div>${steps}`;
+}
+function renderChips(){
+  const tc=document.getElementById("typechips");tc.innerHTML="";
+  TYPES.forEach(([k,l])=>{const n=el(`<div class="chip ${state.type===k?'on':''}">${l}</div>`);n.onclick=()=>{state.type=k;renderAll();};tc.appendChild(n);});
+  const zc=document.getElementById("zonechips");zc.innerHTML="";
+  ZONES.forEach(([k,l])=>{const n=el(`<div class="chip zone ${state.zone===k?'on':''}">${l}</div>`);n.onclick=()=>{state.zone=k;renderAll();};zc.appendChild(n);});
+  const fc=document.getElementById("favchip");
+  fc.className="chip fav"+(state.favOnly?" on":"");
+  fc.textContent=`Mis favoritos${favs.size?` (${favs.size})`:""}`;
+  fc.onclick=()=>{state.favOnly=!state.favOnly;renderAll();};
+}
+function renderList(){
+  const d=DAYS[state.day];
+  let items=P.filter(p=>{
+    if(state.favOnly && !favs.has(p.id))return false;
+    if(state.type!=="todo" && !p.types.includes(state.type))return false;
+    if(state.zone!=="todas" && p.zone!==state.zone)return false;
+    return true;
+  });
+  items.sort((a,b)=>{const af=a.wx.includes(d.wx)?0:1,bf=b.wx.includes(d.wx)?0:1;if(af!==bf)return af-bf;return a.dist-b.dist;});
+  document.getElementById("count").textContent=state.favOnly?`${items.length} favoritos`:`${items.length} panoramas · ${d.dow} ${d.d}`;
+  const list=document.getElementById("list");list.innerHTML="";
+  if(!items.length){list.innerHTML=`<div class="empty">${state.favOnly?"Aún no guardas panoramas. Toca el corazón en cualquier lugar.":"No hay panoramas con esos filtros."}</div>`;return;}
+  items.forEach(p=>{
+    const fit=p.wx.includes(d.wx),far=p.dist>=60,isFav=favs.has(p.id);
+    const meta=`${p.zone} · ${p.dist} min · ${COST[p.cost]} · ideal con ${p.wx.join(", ")}${far?" · lejos":""}`;
+    const note=p.note?`<div class="note ${p.note.w?'warn':''}">${p.note.t}</div>`:"";
+    const item=el(`
+      <div class="item ${fit?'fit':''}">
+        <button class="heart" data-id="${p.id}">${isFav?'♥':'♡'}</button>
+        ${fit?'<div class="hoy">Recomendado hoy</div>':''}
+        <h4>${p.name}</h4>
+        <div class="meta">${meta}</div>
+        <div class="blurb">${p.blurb}</div>${note}
+        <a class="gal" href="${mapURL(p.id)}" target="_blank" rel="noopener">Ver fotos y reseñas ↗</a>
+      </div>`);
+    item.querySelector(".heart").onclick=(e)=>{e.stopPropagation();if(favs.has(p.id))favs.delete(p.id);else favs.add(p.id);saveFavs();renderStats();renderChips();renderList();};
+    list.appendChild(item);
+  });
+}
+function renderAll(){renderStats();renderDays();renderWx();renderPlan();renderChips();renderList();window.scrollTo({top:0,behavior:"smooth"});}
+
+function codeMap(c){
+  if(c===0)return{wx:"sol",label:"Despejado"};
+  if(c<=2)return{wx:"nublado",label:"Parcial"};
+  if(c===3)return{wx:"nublado",label:"Nublado"};
+  if(c<=48)return{wx:"nublado",label:"Niebla"};
+  if(c<=67)return{wx:"lluvia",label:"Lluvia"};
+  if(c<=77)return{wx:"nublado",label:"Nieve"};
+  if(c<=82)return{wx:"lluvia",label:"Chubascos"};
+  if(c<=86)return{wx:"lluvia",label:"Chubascos"};
+  return{wx:"tormenta",label:"Tormenta"};
+}
+async function liveWeather(){
+  try{
+    const u="https://api.open-meteo.com/v1/forecast?latitude=-27.5954&longitude=-48.548&daily=temperature_2m_max,precipitation_probability_max,weathercode&timezone=America%2FSao_Paulo&start_date=2026-12-18&end_date=2026-12-24";
+    const r=await fetch(u);if(!r.ok)throw 0;
+    const j=await r.json(),dd=j.daily;
+    dd.time.forEach((date,i)=>{
+      const day=DAYS.find(x=>x.d===parseInt(date.slice(-2),10));if(!day)return;
+      day.temp=Math.round(dd.temperature_2m_max[i]);
+      day.rain=dd.precipitation_probability_max[i]??day.rain;
+      const m=codeMap(dd.weathercode[i]);day.wx=m.wx;day.cond=m.label;
+    });
+    document.getElementById("live").textContent="clima en vivo";
+    renderAll();
+  }catch(e){}
+}
+renderAll();liveWeather();
+</script>
+</body>
+</html>
